@@ -6,6 +6,14 @@ Jogo de surf em 3D numa baía ao pôr do sol. Ande pela praia, pegue a prancha, 
 
 **[heitorcoser.github.io/mare-dourada](https://heitorcoser.github.io/mare-dourada/)** — funciona no PC e no celular.
 
+Também está na [Arcádia IA](https://heitorcoser.github.io/arcadia-ia/).
+
+## Jogo novo e Jogo antigo
+
+A versão 2.0 trouxe ondas, surfistas, pranchas, praia, som e física novos. O botão **Jogo antigo**, na tela inicial e em Configurações, abre a versão 1.4 como ela era, com o jeito de surfar de antes. Cada um tem as próprias salas online: quem está no antigo só encontra quem está no antigo.
+
+O código da 1.4 também está guardado na tag `guardado-1.4.0`.
+
 ## Baixar o app (Android e Windows)
 
 Em **[Releases](../../releases/latest)**:
@@ -52,7 +60,7 @@ Mods que mudam o jogo **só no seu aparelho**: velocidade, gravidade da Lua, nun
 | Espaço | ficar de pé na onda · aéreo subindo a parede |
 | Espaço remando para o fundo | duck dive: fura a onda (segure para ficar embaixo) |
 | W na vaca | nadar para cima |
-| A / D | manobras (cavada, rasgada, batida, cutback) |
+| A / D | virar na onda: toque ajusta a linha, segurar leva ao lábio (cavada, rasgada, batida, cutback) |
 | W surfando | bombear (só rende na descida) |
 | S surfando | estolar (ficar fundo no tubo) |
 | Mouse / roda | girar a câmera / zoom |
@@ -75,7 +83,9 @@ Mods que mudam o jogo **só no seu aparelho**: velocidade, gravidade da Lua, nun
   - **Ponta do Molhe**: promontório e molhe, paredes longas e cunhas (até 2,5×).
   - **Canhão**: um cânion no fundo junta a energia, como em Nazaré. Ondas gigantes de até 5× (o dobro do limite das outras), que passam de 20 m nas séries e quebram lá fora.
 - Doze tipos de onda: pico, direita, esquerda, fechadeira, cheia, laje, beira, ponta (point break), dupla (double-up), cunha (wedge do molhe), de fora (a bomba rara da série) e surgente (sobe a areia sem quebrar, pelo número de Iribarren).
-- O lábio é o topo da própria onda: a parede do tubo nasce na face, é arremessado em queda livre (tempo ≈ √(2H/g)) e desaba em espuma quando bate na água.
+- A onda é uma peça só, desenhada a partir de uma simulação de água: a parede sobe, o lábio cai em queda livre (tempo ≈ √(2H/g)), o tubo abre e a espuma explode.
+- Prancha com peso, quilhas e borda, e a água subindo a parede. Pranchinha, long, gun e bodyboard.
+- Seis surfistas e seis roupas, e pinturas liberadas em dez desafios.
 - Vaca com mini ragdoll: o corpo solto (juntas bola-e-soquete) é levado pela água, com empuxo, arrasto, espuma empurrando para a praia e o redemoinho da água branca. A prancha fica presa na cordinha.
 - Duck dive para furar a espuma e o lábio quando você rema para o fundo.
 - Replay de cada onda com câmeras de cinema (atrás, do canal, de lado e drone) e câmera lenta. O mar do replay é o mesmo daquele momento, porque as ondas são uma conta do tempo.
@@ -89,7 +99,7 @@ Mods que mudam o jogo **só no seu aparelho**: velocidade, gravidade da Lua, nun
 
 ## Rodar a partir do código
 
-O jogo é um único `resources/index.html` com three.js r128 e PeerJS 1.5.4 e mqtt.js 5.10.1 (licenças MIT em `resources/js/PEERJS-LICENSE` e `resources/js/MQTT-LICENSE`) em `resources/js/`. Para gerar o executável com [Neutralinojs](https://neutralino.js.org):
+O jogo fica em `resources/`: `index.html` é a página, `js/jogo.js` o jogo, `js/surfista.js` os bonecos, `js/perfil.js` o perfil das ondas e `tex/` as imagens da água. Os três últimos são gerados pelos arquivos de `estudio/`. `antigo/index.html` é a versão 1.4 inteira. Usa three.js r128, PeerJS 1.5.4 e mqtt.js 5.10.1 (licenças MIT em `resources/js/PEERJS-LICENSE` e `resources/js/MQTT-LICENSE`). Não tem etapa de build: abra `resources/` num servidor local. `apps/empacota.py` prepara a cópia sem internet que vai dentro dos apps. Para gerar o executável com [Neutralinojs](https://neutralino.js.org):
 
 ```bash
 npx @neutralinojs/neu@11.8.0 update
