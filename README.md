@@ -12,7 +12,7 @@ Também está na [Arcádia IA](https://heitorcoser.github.io/arcadia-ia/).
 
 A versão 2.0 trouxe ondas, surfistas, pranchas, praia, som e física novos. O botão **Jogo antigo**, na tela inicial e em Configurações, abre a versão 1.4 como ela era, com o jeito de surfar de antes. Cada um tem as próprias salas online: quem está no antigo só encontra quem está no antigo.
 
-O código da 1.4 também está guardado na tag `guardado-1.4.0`.
+O código da 1.4 também está guardado no ramo `versao-1.4`.
 
 ## Baixar o app (Android e Windows)
 
